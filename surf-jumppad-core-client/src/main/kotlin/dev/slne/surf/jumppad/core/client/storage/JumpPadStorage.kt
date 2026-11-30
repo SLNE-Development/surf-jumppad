@@ -8,6 +8,8 @@ import dev.slne.surf.jumppad.core.client.pad.JumpPadType
 import dev.slne.surf.jumppad.core.client.pad.service.JumpPadService
 import dev.slne.surf.jumppad.core.client.platform.JumpPadPlatform
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import net.kyori.adventure.key.InvalidKeyException
 import net.kyori.adventure.key.Key
@@ -23,19 +25,27 @@ import kotlin.io.path.exists
  *
  * @property jumpPadsPath the file the jump pads are stored in
  */
-class JumpPadStorage(private val jumpPadsPath: Path) {
+class JumpPadStorage internal constructor(
+    private val jumpPadsPath: Path,
+    private val isKnownWorld: (Key) -> Boolean
+) {
+    constructor(jumpPadsPath: Path) : this(jumpPadsPath, { JumpPadPlatform.isKnownWorld(it) })
+
     private val log = logger()
+    private val storageLock = Mutex()
+    private val padsWithMissingWorlds = mutableMapOf<UUID, CompoundBinaryTag>()
 
     /**
-     * Reads every stored jump pad and registers it.
+     * Reads the storage file and registers pads whose worlds are available.
      *
-     * Pads that cannot be read, or that belong to a world this server does not have, are skipped.
+     * Pads with an unavailable origin or target world are skipped and kept for the next save.
      */
-    suspend fun loadPads() {
-        if (!jumpPadsPath.exists()) return
+    suspend fun loadPads() = storageLock.withLock {
+        if (!jumpPadsPath.exists()) return@withLock
 
         val compoundTag = withContext(Dispatchers.IO) { BinaryTagIO.reader().read(jumpPadsPath) }
         val pads = mutableObjectListOf<JumpPad>()
+        padsWithMissingWorlds.clear()
 
         for ((key, tag) in compoundTag) {
             if (tag !is CompoundBinaryTag) {
@@ -52,10 +62,23 @@ class JumpPadStorage(private val jumpPadsPath: Path) {
                 continue
             }
 
-            val pad = loadPad(uuid, tag)
-            if (pad != null) {
-                pads.add(pad)
+            val pad = loadPad(uuid, tag) ?: continue
+            val originWorld = pad.origin.worldKey
+            val targetWorld = pad.targetLocation?.worldKey
+            val missingWorld = when {
+                !isKnownWorld(originWorld) -> originWorld
+                targetWorld != null && !isKnownWorld(targetWorld) -> targetWorld
+                else -> null
             }
+
+            if (missingWorld != null) {
+                log.atWarning()
+                    .log("Could not find world ${missingWorld.asString()} for pad $uuid. Skipping this pad.")
+                padsWithMissingWorlds[uuid] = tag
+                continue
+            }
+
+            pads.add(pad)
         }
 
         for (pad in pads) {
@@ -67,13 +90,16 @@ class JumpPadStorage(private val jumpPadsPath: Path) {
     }
 
     /**
-     * Writes every registered jump pad back to the storage file.
+     * Writes registered jump pads and those skipped because a world was unavailable.
      */
-    suspend fun savePads() {
+    suspend fun savePads() = storageLock.withLock {
         val pads = JumpPadService.getPads()
 
-        val compoundTag = CompoundBinaryTag.builder(pads.size)
+        val compoundTag = CompoundBinaryTag.builder(pads.size + padsWithMissingWorlds.size)
             .apply {
+                for ((uuid, tag) in padsWithMissingWorlds) {
+                    put(uuid.toString(), tag)
+                }
                 for (pad in pads) {
                     put(pad.uuid.toString(), savePad(pad))
                 }
@@ -83,6 +109,10 @@ class JumpPadStorage(private val jumpPadsPath: Path) {
         withContext(Dispatchers.IO) {
             jumpPadsPath.createParentDirectories()
             BinaryTagIO.writer().write(compoundTag, jumpPadsPath)
+        }
+
+        for (pad in pads) {
+            padsWithMissingWorlds.remove(pad.uuid)
         }
     }
 
@@ -152,12 +182,6 @@ class JumpPadStorage(private val jumpPadsPath: Path) {
             log.atWarning()
                 .withCause(e)
                 .log("Invalid key: $worldKeyString (world_key: ${worldKeyString}). Skipping this pad.")
-            return null
-        }
-
-        if (!JumpPadPlatform.isKnownWorld(key)) {
-            log.atWarning()
-                .log("Could not find world with key: $worldKeyString (world_key: ${worldKeyString}). Skipping this pad.")
             return null
         }
 

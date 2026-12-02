@@ -16,51 +16,52 @@ import dev.slne.surf.jumppad.pad.world
 import io.papermc.paper.dialog.Dialog
 
 object JumpPadInfoDialog {
-    fun showDialog(pad: JumpPad): Dialog = dialog {
+    fun showDialog(language: String, pad: JumpPad): Dialog = dialog {
         base {
-            title(JumpPadDialogTexts.infoTitle(pad))
+            val texts = JumpPadDialogTexts(language)
+            title(texts.infoTitle(pad))
             body {
                 plainMessage(
-                    JumpPadDialogTexts.infoBody(pad, pad.origin.world()?.name ?: "unbekannt"),
+                    texts.infoBody(pad, pad.origin.world()?.name),
                     JumpPadDialogTexts.INFO_BODY_WIDTH
                 )
             }
         }
         type {
             multiAction {
-                action(teleportButton(pad))
-                action(editButton(pad))
-                action(deleteButton(pad))
+                action(teleportButton(language, pad))
+                action(editButton(language, pad))
+                action(deleteButton(language, pad))
 
                 columns(1)
-                exitAction(backButton())
+                exitAction(backButton(language))
             }
         }
     }
 
-    private fun backButton() = actionButton {
-        label(JumpPadButtonTexts.backLabel)
-        tooltip(JumpPadButtonTexts.cancelTooltip)
+    private fun backButton(language: String) = actionButton {
+        label(JumpPadButtonTexts(language).backLabel)
+        tooltip(JumpPadButtonTexts(language).cancelTooltip)
         action {
             playerCallback {
-                it.showDialog(JumpPadListDialog.showDialog())
+                it.showDialog(JumpPadListDialog.showDialog(language))
             }
         }
     }
 
-    private fun deleteButton(pad: JumpPad) = actionButton {
-        label(JumpPadButtonTexts.deleteLabel)
-        tooltip(JumpPadButtonTexts.deleteTooltip)
+    private fun deleteButton(language: String, pad: JumpPad) = actionButton {
+        label(JumpPadButtonTexts(language).deleteLabel)
+        tooltip(JumpPadButtonTexts(language).deleteTooltip)
         action {
             playerCallback {
-                it.showDialog(JumpPadDeleteDialog.showDialog(pad))
+                it.showDialog(JumpPadDeleteDialog.showDialog(language, pad))
             }
         }
     }
 
-    internal fun teleportButton(pad: JumpPad) = actionButton {
-        label(JumpPadButtonTexts.teleportLabel)
-        tooltip(JumpPadButtonTexts.teleportTooltip)
+    internal fun teleportButton(language: String, pad: JumpPad) = actionButton {
+        label(JumpPadButtonTexts(language).teleportLabel)
+        tooltip(JumpPadButtonTexts(language).teleportTooltip)
         action {
             playerCallback {
                 val origin = pad.origin.toLocation() ?: return@playerCallback
@@ -70,12 +71,12 @@ object JumpPadInfoDialog {
         }
     }
 
-    private fun editButton(pad: JumpPad) = actionButton {
-        label(JumpPadButtonTexts.editLabel)
-        tooltip(JumpPadButtonTexts.editTooltip)
+    private fun editButton(language: String, pad: JumpPad) = actionButton {
+        label(JumpPadButtonTexts(language).editLabel)
+        tooltip(JumpPadButtonTexts(language).editTooltip)
         action {
             playerCallback {
-                it.showDialog(JumpPadEditDialog.showDialog(pad))
+                it.showDialog(JumpPadEditDialog.showDialog(language, pad))
             }
         }
     }

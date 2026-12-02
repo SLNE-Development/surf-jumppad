@@ -14,13 +14,14 @@ import dev.slne.surf.jumppad.dialogs.view.JumpPadListDialog
 import io.papermc.paper.registry.data.dialog.ActionButton
 
 object JumpPadMainDialog {
-    fun showDialog() = dialog {
+    fun showDialog(language: String) = dialog {
         base {
             val pads = JumpPadService.getPads()
-            title(JumpPadDialogTexts.mainTitle)
+            val texts = JumpPadDialogTexts(language)
+            title(texts.mainTitle)
             body {
                 plainMessage(
-                    JumpPadDialogTexts.mainBody(pads),
+                    texts.mainBody(pads),
                     JumpPadDialogTexts.MAIN_BODY_WIDTH
                 )
             }
@@ -28,36 +29,36 @@ object JumpPadMainDialog {
 
         type {
             multiAction {
-                action(createPadButton())
-                action(showPadsButton())
-                exitAction(exitButton())
+                action(createPadButton(language))
+                action(showPadsButton(language))
+                exitAction(exitButton(language))
             }
         }
     }
 
-    private fun createPadButton(): ActionButton = actionButton {
-        label(JumpPadButtonTexts.createPadLabel)
-        tooltip(JumpPadButtonTexts.createPadTooltip)
+    private fun createPadButton(language: String): ActionButton = actionButton {
+        label(JumpPadButtonTexts(language).createPadLabel)
+        tooltip(JumpPadButtonTexts(language).createPadTooltip)
         action {
             playerCallback {
-                it.showDialog(DecideForTypeDialog.showDialog())
+                it.showDialog(DecideForTypeDialog.showDialog(language))
             }
         }
     }
 
-    internal fun showPadsButton(): ActionButton = actionButton {
-        label(JumpPadButtonTexts.showPadsLabel)
-        tooltip(JumpPadButtonTexts.showPadsTooltip)
+    internal fun showPadsButton(language: String): ActionButton = actionButton {
+        label(JumpPadButtonTexts(language).showPadsLabel)
+        tooltip(JumpPadButtonTexts(language).showPadsTooltip)
         action {
             playerCallback {
-                it.showDialog(JumpPadListDialog.showDialog())
+                it.showDialog(JumpPadListDialog.showDialog(language))
             }
         }
     }
 
-    private fun exitButton(): ActionButton = actionButton {
-        label(JumpPadButtonTexts.closeLabel)
-        tooltip(JumpPadButtonTexts.closeTooltip)
+    private fun exitButton(language: String): ActionButton = actionButton {
+        label(JumpPadButtonTexts(language).closeLabel)
+        tooltip(JumpPadButtonTexts(language).closeTooltip)
         action {
             playerCallback {
                 it.closeDialog()

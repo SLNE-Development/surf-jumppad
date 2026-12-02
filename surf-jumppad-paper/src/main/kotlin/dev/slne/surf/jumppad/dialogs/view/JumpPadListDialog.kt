@@ -16,34 +16,35 @@ import dev.slne.surf.jumppad.dialogs.create.DecideForTypeDialog
 import io.papermc.paper.dialog.Dialog
 
 object JumpPadListDialog {
-    fun showDialog(): Dialog {
+    fun showDialog(language: String): Dialog {
         val pads = JumpPadService.getPads()
+        val texts = JumpPadDialogTexts(language)
 
-        val dialogList = buildPadDialogList(pads)
+        val dialogList = buildPadDialogList(language, pads)
         if (dialogList.isEmpty()) {
             return dialog {
                 base {
-                    title(JumpPadDialogTexts.listTitle)
+                    title(texts.listTitle)
                     body {
                         plainMessage(
-                            JumpPadDialogTexts.emptyListBody,
+                            texts.emptyListBody,
                             JumpPadDialogTexts.EMPTY_LIST_BODY_WIDTH
                         )
                     }
                 }
                 type {
-                    confirmation(createButton(), backButton())
+                    confirmation(createButton(language), backButton(language))
                 }
             }
         }
 
         return dialog {
             base {
-                title(JumpPadDialogTexts.listTitle)
+                title(texts.listTitle)
 
                 body {
                     plainMessage(
-                        JumpPadDialogTexts.listBody(pads),
+                        texts.listBody(pads),
                         JumpPadDialogTexts.LIST_BODY_WIDTH
                     )
                 }
@@ -54,31 +55,31 @@ object JumpPadListDialog {
                     addAll(dialogList)
                     buttonWidth(JumpPadDialogTexts.LIST_BUTTON_WIDTH)
                     columns(JumpPadDialogTexts.LIST_COLUMNS)
-                    exitAction(backButton())
+                    exitAction(backButton(language))
                 }
             }
         }
     }
 
-    private fun buildPadDialogList(pads: Collection<JumpPad>) =
-        pads.map { JumpPadInfoDialog.showDialog(it) }.toObjectSet()
+    private fun buildPadDialogList(language: String, pads: Collection<JumpPad>) =
+        pads.map { JumpPadInfoDialog.showDialog(language, it) }.toObjectSet()
 
-    private fun backButton() = actionButton {
-        label(JumpPadButtonTexts.backLabel)
-        tooltip(JumpPadButtonTexts.backToMainTooltip)
+    private fun backButton(language: String) = actionButton {
+        label(JumpPadButtonTexts(language).backLabel)
+        tooltip(JumpPadButtonTexts(language).backToMainTooltip)
         action {
             playerCallback {
-                it.showDialog(JumpPadMainDialog.showDialog())
+                it.showDialog(JumpPadMainDialog.showDialog(language))
             }
         }
     }
 
-    private fun createButton() = actionButton {
-        label(JumpPadButtonTexts.createLabel)
-        tooltip(JumpPadButtonTexts.createFromListTooltip)
+    private fun createButton(language: String) = actionButton {
+        label(JumpPadButtonTexts(language).createLabel)
+        tooltip(JumpPadButtonTexts(language).createFromListTooltip)
         action {
             playerCallback {
-                it.showDialog(DecideForTypeDialog.showDialog())
+                it.showDialog(DecideForTypeDialog.showDialog(language))
             }
         }
     }

@@ -13,13 +13,14 @@ import dev.slne.surf.jumppad.dialogs.JumpPadMainDialog
 import io.papermc.paper.registry.data.dialog.ActionButton
 
 object DecideForTypeDialog {
-    fun showDialog() = dialog {
+    fun showDialog(language: String) = dialog {
         base {
-            title(JumpPadDialogTexts.decideForTypeTitle)
+            val texts = JumpPadDialogTexts(language)
+            title(texts.decideForTypeTitle)
 
             body {
                 plainMessage(
-                    JumpPadDialogTexts.decideForTypeBody,
+                    texts.decideForTypeBody,
                     JumpPadDialogTexts.DECIDE_FOR_TYPE_BODY_WIDTH
                 )
             }
@@ -29,30 +30,30 @@ object DecideForTypeDialog {
             multiAction {
                 JumpPadType.entries.forEach { type ->
 
-                    val button = createButton(type)
+                    val button = createButton(language, type)
                     action(button)
                 }
-                exitAction(backButton())
+                exitAction(backButton(language))
             }
         }
     }
 
-    private fun backButton(): ActionButton = actionButton {
-        label(JumpPadButtonTexts.cancelCreationLabel)
-        tooltip(JumpPadButtonTexts.backToMainTooltip)
+    private fun backButton(language: String): ActionButton = actionButton {
+        label(JumpPadButtonTexts(language).cancelCreationLabel)
+        tooltip(JumpPadButtonTexts(language).backToMainTooltip)
         action {
             playerCallback {
-                it.showDialog(JumpPadMainDialog.showDialog())
+                it.showDialog(JumpPadMainDialog.showDialog(language))
             }
         }
     }
 
-    private fun createButton(type: JumpPadType): ActionButton = actionButton {
-        label { append(type.displayComponent) }
-        tooltip(JumpPadButtonTexts.chooseTypeTooltip)
+    private fun createButton(language: String, type: JumpPadType): ActionButton = actionButton {
+        label { append(type.displayName(language)) }
+        tooltip(JumpPadButtonTexts(language).chooseTypeTooltip)
         action {
             playerCallback {
-                it.showDialog(CreateJumpPadDialog.showDialog(it, type))
+                it.showDialog(CreateJumpPadDialog.showDialog(language, it, type))
             }
         }
     }

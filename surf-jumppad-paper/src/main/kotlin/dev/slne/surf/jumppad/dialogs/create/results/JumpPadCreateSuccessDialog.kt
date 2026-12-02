@@ -14,39 +14,40 @@ import dev.slne.surf.jumppad.dialogs.view.JumpPadInfoDialog
 import io.papermc.paper.registry.data.dialog.ActionButton
 
 object JumpPadCreateSuccessDialog {
-    fun showDialog(pad: JumpPad) = dialog {
+    fun showDialog(language: String, pad: JumpPad) = dialog {
         base {
-            title(JumpPadDialogTexts.createSuccessTitle)
+            val texts = JumpPadDialogTexts(language)
+            title(texts.createSuccessTitle)
 
             body {
                 plainMessage(
-                    JumpPadDialogTexts.createSuccessBody,
+                    texts.createSuccessBody,
                     JumpPadDialogTexts.RESULT_BODY_WIDTH
                 )
             }
         }
 
         type {
-            confirmation(teleportButton(pad), backButton())
+            confirmation(teleportButton(language, pad), backButton(language))
         }
     }
 
-    private fun backButton(): ActionButton = actionButton {
-        label(JumpPadButtonTexts.backLabel)
-        tooltip(JumpPadButtonTexts.backToMainMenuTooltip)
+    private fun backButton(language: String): ActionButton = actionButton {
+        label(JumpPadButtonTexts(language).backLabel)
+        tooltip(JumpPadButtonTexts(language).backToMainMenuTooltip)
         action {
             playerCallback {
-                it.showDialog(JumpPadMainDialog.showDialog())
+                it.showDialog(JumpPadMainDialog.showDialog(language))
             }
         }
     }
 
-    private fun teleportButton(pad: JumpPad): ActionButton = actionButton {
-        label(JumpPadButtonTexts.viewLabel)
-        tooltip(JumpPadButtonTexts.viewTooltip)
+    private fun teleportButton(language: String, pad: JumpPad): ActionButton = actionButton {
+        label(JumpPadButtonTexts(language).viewLabel)
+        tooltip(JumpPadButtonTexts(language).viewTooltip)
         action {
             playerCallback {
-                it.showDialog(JumpPadInfoDialog.showDialog(pad))
+                it.showDialog(JumpPadInfoDialog.showDialog(language, pad))
             }
         }
     }

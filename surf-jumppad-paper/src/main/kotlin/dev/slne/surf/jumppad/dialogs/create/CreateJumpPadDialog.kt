@@ -25,27 +25,28 @@ import java.util.*
 
 object CreateJumpPadDialog {
 
-    fun showDialog(player: Player, type: JumpPadType) = dialog {
+    fun showDialog(language: String, player: Player, type: JumpPadType) = dialog {
         val uuid = UUID.randomUUID()
+        val inputTexts = JumpPadInputTexts(language)
         base {
-            title(JumpPadDialogTexts.createTitle)
+            title(JumpPadDialogTexts(language).createTitle)
 
             body {
                 plainMessage(
-                    JumpPadDialogTexts.createBody(uuid),
+                    JumpPadDialogTexts(language).createBody(uuid),
                     JumpPadDialogTexts.CREATE_BODY_WIDTH
                 )
             }
             input {
                 text(JumpPadInputTexts.LOCATION_KEY) {
-                    label(JumpPadInputTexts.createLocationLabel)
+                    label(inputTexts.createLocationLabel)
                     initial("${player.location.blockX} ${player.location.blockY} ${player.location.blockZ}")
                     width(JumpPadInputTexts.INPUT_WIDTH)
                 }
             }
             input {
                 text(JumpPadInputTexts.BOX_KEY) {
-                    label(JumpPadInputTexts.boxLabel)
+                    label(inputTexts.boxLabel)
                     initial(JumpPadInputTexts.INITIAL_BOX)
                     width(JumpPadInputTexts.INPUT_WIDTH)
                 }
@@ -53,7 +54,7 @@ object CreateJumpPadDialog {
             if (type == JumpPadType.STATIC) {
                 input {
                     text(JumpPadInputTexts.TARGET_LOCATION_KEY) {
-                        label(JumpPadInputTexts.createTargetLocationLabel)
+                        label(inputTexts.createTargetLocationLabel)
                         initial(JumpPadInputTexts.INITIAL_TARGET_LOCATION)
                         width(JumpPadInputTexts.INPUT_WIDTH)
                     }
@@ -64,7 +65,7 @@ object CreateJumpPadDialog {
                         JumpPadInputTexts.STRENGTH_KEY,
                         JumpPadInputTexts.MIN_STRENGTH..JumpPadInputTexts.MAX_STRENGTH
                     ) {
-                        label(JumpPadInputTexts.createStrengthLabel)
+                        label(inputTexts.createStrengthLabel)
                         step(1.toFloat())
                         width(JumpPadInputTexts.INPUT_WIDTH)
                     }
@@ -73,13 +74,13 @@ object CreateJumpPadDialog {
         }
 
         type {
-            confirmation(createButton(uuid, type), backButton())
+            confirmation(createButton(language, uuid, type), backButton(language))
         }
     }
 
-    private fun createButton(uuid: UUID, type: JumpPadType): ActionButton = actionButton {
-        label(JumpPadButtonTexts.createLabel)
-        tooltip(JumpPadButtonTexts.createConfirmTooltip)
+    private fun createButton(language: String, uuid: UUID, type: JumpPadType): ActionButton = actionButton {
+        label(JumpPadButtonTexts(language).createLabel)
+        tooltip(JumpPadButtonTexts(language).createConfirmTooltip)
 
         action {
             customPlayerClick { content, player ->
@@ -87,7 +88,7 @@ object CreateJumpPadDialog {
                 val boxString = content.getText(JumpPadInputTexts.BOX_KEY) ?: ""
 
                 if (!JumpPadInputs.isLocation(locationString) || !JumpPadInputs.isBox(boxString)) {
-                    player.showDialog(JumpPadCreationFailResultDialog.showDialog())
+                    player.showDialog(JumpPadCreationFailResultDialog.showDialog(language))
                     return@customPlayerClick
                 }
 
@@ -98,7 +99,7 @@ object CreateJumpPadDialog {
                 val box = JumpPadInputs.parseBox(boxString)
 
                 if (!box.isWithinLimit) {
-                    player.showDialog(JumpPadCreationFailResultDialog.showDialog())
+                    player.showDialog(JumpPadCreationFailResultDialog.showDialog(language))
                     return@customPlayerClick
                 }
 
@@ -108,7 +109,7 @@ object CreateJumpPadDialog {
                 if (type == JumpPadType.STATIC) {
                     val targetStr = content.getText(JumpPadInputTexts.TARGET_LOCATION_KEY) ?: ""
                     if (!JumpPadInputs.isLocation(targetStr)) {
-                        player.showDialog(JumpPadCreationFailResultDialog.showDialog())
+                        player.showDialog(JumpPadCreationFailResultDialog.showDialog(language))
                         return@customPlayerClick
                     }
                     targetLoc = parsePosition(targetStr, worldKey) ?: return@customPlayerClick
@@ -128,17 +129,17 @@ object CreateJumpPadDialog {
                 )
 
                 JumpPadService.registerPad(pad)
-                player.showDialog(JumpPadCreateSuccessDialog.showDialog(pad))
+                player.showDialog(JumpPadCreateSuccessDialog.showDialog(language, pad))
             }
         }
     }
 
-    private fun backButton(): ActionButton = actionButton {
-        label(JumpPadButtonTexts.backLabel)
-        tooltip(JumpPadButtonTexts.cancelTooltip)
+    private fun backButton(language: String): ActionButton = actionButton {
+        label(JumpPadButtonTexts(language).backLabel)
+        tooltip(JumpPadButtonTexts(language).cancelTooltip)
         action {
             playerCallback {
-                it.showDialog(JumpPadMainDialog.showDialog())
+                it.showDialog(JumpPadMainDialog.showDialog(language))
             }
         }
     }

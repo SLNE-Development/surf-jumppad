@@ -11,29 +11,30 @@ import dev.slne.surf.jumppad.minestom.dialog.edit.JumpPadEditDialog
 import net.minestom.server.dialog.DialogActionButton
 
 object JumpPadEditFailResultDialog {
-    fun showDialog(pad: JumpPad) = dialog {
+    fun showDialog(language: String, pad: JumpPad) = dialog {
         base {
-            title(JumpPadDialogTexts.editFailTitle(pad))
+            val texts = JumpPadDialogTexts(language)
+            title(texts.editFailTitle(pad))
 
             body {
                 plainMessage(
-                    JumpPadDialogTexts.invalidInputBody,
+                    texts.invalidInputBody,
                     JumpPadDialogTexts.RESULT_BODY_WIDTH
                 )
             }
         }
 
         type {
-            notice(backButton(pad))
+            notice(backButton(language, pad))
         }
     }
 
-    private fun backButton(pad: JumpPad): DialogActionButton = actionButton {
-        label(JumpPadButtonTexts.backLabel)
-        tooltip(JumpPadButtonTexts.backToCreationTooltip)
+    private fun backButton(language: String, pad: JumpPad): DialogActionButton = actionButton {
+        label(JumpPadButtonTexts(language).backLabel)
+        tooltip(JumpPadButtonTexts(language).backToCreationTooltip)
         action {
             playerCallback {
-                it.showDialog(JumpPadEditDialog.showDialog(pad))
+                it.showDialog(JumpPadEditDialog.showDialog(language, pad))
             }
         }
     }

@@ -1,54 +1,62 @@
 package dev.slne.surf.jumppad.core.client.dialog
 
-import dev.slne.surf.api.core.messages.adventure.buildText
+import dev.slne.surf.jumppad.core.client.i18n.JumpPadI18n
 import net.kyori.adventure.text.Component
 
 /**
- * The keys and labels of the input fields the jump pad dialogs offer.
+ * The labels of the input fields the jump pad dialogs offer, in one language.
+ *
+ * The keys and limits of the fields are in the companion object.
+ *
+ * @param language the language the labels are rendered in
  */
-object JumpPadInputTexts {
-    const val LOCATION_KEY = "pad_location"
-    const val STRENGTH_KEY = "pad_strength"
-    const val BOX_KEY = "pad_box"
-    const val TARGET_LOCATION_KEY = "pad_target_location"
+class JumpPadInputTexts(private val language: String) {
+    private fun text(name: String): Component = JumpPadI18n.translate(language, "input.$name")
 
-    /**
-     * The width every input field and body of the creation and edit dialogs uses.
-     */
-    const val INPUT_WIDTH = 400
+    val createLocationLabel: Component get() = text("create-location-label")
+    val createTargetLocationLabel: Component get() = text("create-target-location-label")
+    val createStrengthLabel: Component get() = text("create-strength-label")
 
-    /**
-     * The smallest launch distance a jump pad can be configured with.
-     */
-    const val MIN_STRENGTH = 1.0
+    val editLocationLabel: Component get() = text("edit-location-label")
+    val editTargetLocationLabel: Component get() = text("edit-target-location-label")
+    val editStrengthLabel: Component get() = text("edit-strength-label")
 
-    /**
-     * The largest launch distance a jump pad can be configured with.
-     */
-    const val MAX_STRENGTH = 200.0
+    val boxLabel: Component get() = text("box-label")
 
-    /**
-     * The launch distance a jump pad falls back to when none could be read.
-     */
-    const val DEFAULT_STRENGTH = 10
+    companion object {
+        const val LOCATION_KEY = "pad_location"
+        const val STRENGTH_KEY = "pad_strength"
+        const val BOX_KEY = "pad_box"
+        const val TARGET_LOCATION_KEY = "pad_target_location"
 
-    /**
-     * The value the box field starts out with while creating a jump pad.
-     */
-    const val INITIAL_BOX = "3x3"
+        /**
+         * The width every input field and body of the creation and edit dialogs uses.
+         */
+        const val INPUT_WIDTH = 400
 
-    /**
-     * The value the target field starts out with while creating a jump pad.
-     */
-    const val INITIAL_TARGET_LOCATION = "X Y Z"
+        /**
+         * The smallest launch distance a jump pad can be configured with.
+         */
+        const val MIN_STRENGTH = 1.0
 
-    val createLocationLabel: Component = buildText { text("Startposition") }
-    val createTargetLocationLabel: Component = buildText { text("Zielposition") }
-    val createStrengthLabel: Component = buildText { text("Stärke (Blöcke)") }
+        /**
+         * The largest launch distance a jump pad can be configured with.
+         */
+        const val MAX_STRENGTH = 200.0
 
-    val editLocationLabel: Component = buildText { text("Location (X Y Z)") }
-    val editTargetLocationLabel: Component = buildText { text("Ziel-Location (X Y Z)") }
-    val editStrengthLabel: Component = buildText { text("Stärke") }
+        /**
+         * The launch distance a jump pad falls back to when none could be read.
+         */
+        const val DEFAULT_STRENGTH = 10
 
-    val boxLabel: Component = buildText { text("Box (max. 10x10)") }
+        /**
+         * The value the box field starts out with while creating a jump pad.
+         */
+        const val INITIAL_BOX = "3x3"
+
+        /**
+         * The value the target field starts out with while creating a jump pad.
+         */
+        const val INITIAL_TARGET_LOCATION = "X Y Z"
+    }
 }

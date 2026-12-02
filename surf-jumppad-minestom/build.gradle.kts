@@ -9,9 +9,6 @@ minestomPluginFile {
     authors = listOf("Jo_field")
 
     pluginDependencies {
-        // surf-api's Minestom plugin pre-registers surf-core-minestom disabled (only withCoreMinestom(),
-        // which resolves surf-core-api-*:+, enables it); replace it with a required dependency.
-        remove(getByName("surf-core-minestom"))
         register("surf-core-minestom")
     }
 }

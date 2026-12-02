@@ -4,8 +4,9 @@ plugins {
     id("dev.slne.surf.api.gradle.core")
 }
 
-surfCoreApi {
-    withCoreCommon()
+dependencies {
+    compileOnly(libs.surf.core.api.common)
+    testImplementation(libs.surf.core.api.common)
 }
 
 publishing {

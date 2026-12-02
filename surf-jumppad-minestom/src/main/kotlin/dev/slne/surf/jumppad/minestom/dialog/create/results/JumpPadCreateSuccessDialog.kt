@@ -12,39 +12,40 @@ import dev.slne.surf.jumppad.minestom.dialog.view.JumpPadInfoDialog
 import net.minestom.server.dialog.DialogActionButton
 
 object JumpPadCreateSuccessDialog {
-    fun showDialog(pad: JumpPad) = dialog {
+    fun showDialog(language: String, pad: JumpPad) = dialog {
         base {
-            title(JumpPadDialogTexts.createSuccessTitle)
+            val texts = JumpPadDialogTexts(language)
+            title(texts.createSuccessTitle)
 
             body {
                 plainMessage(
-                    JumpPadDialogTexts.createSuccessBody,
+                    texts.createSuccessBody,
                     JumpPadDialogTexts.RESULT_BODY_WIDTH
                 )
             }
         }
 
         type {
-            confirmation(teleportButton(pad), backButton())
+            confirmation(teleportButton(language, pad), backButton(language))
         }
     }
 
-    private fun backButton(): DialogActionButton = actionButton {
-        label(JumpPadButtonTexts.backLabel)
-        tooltip(JumpPadButtonTexts.backToMainMenuTooltip)
+    private fun backButton(language: String): DialogActionButton = actionButton {
+        label(JumpPadButtonTexts(language).backLabel)
+        tooltip(JumpPadButtonTexts(language).backToMainMenuTooltip)
         action {
             playerCallback {
-                it.showDialog(JumpPadMainDialog.showDialog())
+                it.showDialog(JumpPadMainDialog.showDialog(language))
             }
         }
     }
 
-    private fun teleportButton(pad: JumpPad): DialogActionButton = actionButton {
-        label(JumpPadButtonTexts.viewLabel)
-        tooltip(JumpPadButtonTexts.viewTooltip)
+    private fun teleportButton(language: String, pad: JumpPad): DialogActionButton = actionButton {
+        label(JumpPadButtonTexts(language).viewLabel)
+        tooltip(JumpPadButtonTexts(language).viewTooltip)
         action {
             playerCallback {
-                it.showDialog(JumpPadInfoDialog.showDialog(pad))
+                it.showDialog(JumpPadInfoDialog.showDialog(language, pad))
             }
         }
     }

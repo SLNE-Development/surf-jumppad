@@ -16,40 +16,41 @@ import dev.slne.surf.jumppad.pad.world
 import io.papermc.paper.dialog.Dialog
 
 object JumpPadDeleteDialog {
-    fun showDialog(pad: JumpPad): Dialog = dialog {
+    fun showDialog(language: String, pad: JumpPad): Dialog = dialog {
         base {
-            title(JumpPadDialogTexts.deleteTitle(pad))
+            val texts = JumpPadDialogTexts(language)
+            title(texts.deleteTitle(pad))
 
             body {
                 plainMessage(
-                    JumpPadDialogTexts.deleteBody(pad, pad.origin.world()?.name ?: "Unbekannt"),
+                    texts.deleteBody(pad, pad.origin.world()?.name),
                     JumpPadDialogTexts.DELETE_BODY_WIDTH
                 )
             }
         }
 
         type {
-            confirmation(confirmButton(pad), backButton(pad))
+            confirmation(confirmButton(language, pad), backButton(language, pad))
         }
     }
 
-    private fun backButton(pad: JumpPad) = actionButton {
-        label(JumpPadButtonTexts.backLabel)
-        tooltip(JumpPadButtonTexts.cancelTooltip)
+    private fun backButton(language: String, pad: JumpPad) = actionButton {
+        label(JumpPadButtonTexts(language).backLabel)
+        tooltip(JumpPadButtonTexts(language).cancelTooltip)
         action {
             playerCallback {
-                it.showDialog(JumpPadInfoDialog.showDialog(pad))
+                it.showDialog(JumpPadInfoDialog.showDialog(language, pad))
             }
         }
     }
 
-    private fun confirmButton(pad: JumpPad) = actionButton {
-        label(JumpPadButtonTexts.deleteLabel)
-        tooltip(JumpPadButtonTexts.deleteConfirmTooltip)
+    private fun confirmButton(language: String, pad: JumpPad) = actionButton {
+        label(JumpPadButtonTexts(language).deleteLabel)
+        tooltip(JumpPadButtonTexts(language).deleteConfirmTooltip)
         action {
             playerCallback {
                 JumpPadService.deletePad(pad)
-                it.showDialog(JumpPadListDialog.showDialog())
+                it.showDialog(JumpPadListDialog.showDialog(language))
             }
         }
     }

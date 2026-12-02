@@ -3,6 +3,7 @@ package dev.slne.surf.jumppad.minestom.listener
 import dev.slne.surf.api.minestom.event.EventRegistrar
 import dev.slne.surf.api.minestom.extension.addListener
 import dev.slne.surf.api.minestom.permission.hasPermission
+import dev.slne.surf.jumppad.core.client.i18n.JumpPadI18n
 import dev.slne.surf.jumppad.core.client.message.JumpPadMessages
 import dev.slne.surf.jumppad.core.client.pad.JumpPad
 import dev.slne.surf.jumppad.core.client.pad.JumpPadType
@@ -74,7 +75,8 @@ object JumpPadListener : EventRegistrar {
             return
         }
 
-        player.sendMessage(JumpPadMessages.padAtBlock(JumpPadInfoDialog.showDialog(pad)))
+        val language = JumpPadI18n.language(player)
+        player.sendMessage(JumpPadMessages.padAtBlock(language, JumpPadInfoDialog.showDialog(language, pad)))
 
         event.isCancelled = true
     }

@@ -3,6 +3,7 @@ package dev.slne.surf.jumppad.minestom.command
 import dev.slne.surf.api.minestom.command.dsl.blockPositionArgument
 import dev.slne.surf.api.minestom.command.dsl.commandAPICommand
 import dev.slne.surf.api.minestom.command.dsl.playerExecutor
+import dev.slne.surf.jumppad.core.client.i18n.JumpPadI18n
 import dev.slne.surf.jumppad.core.client.message.JumpPadMessages
 import dev.slne.surf.jumppad.core.client.pad.service.JumpPadService
 import dev.slne.surf.jumppad.core.client.permission.JumpPadPermissions
@@ -19,9 +20,10 @@ fun jumpPadCommand() = commandAPICommand("jumppad") {
     blockPositionArgument(JUMP_PAD_LOCATION_ARGUMENT, optional = true)
 
     playerExecutor { player, arguments ->
+        val language = JumpPadI18n.language(player)
         val jumppadLocation = arguments.getOptional<Vec>(JUMP_PAD_LOCATION_ARGUMENT)
         if (jumppadLocation == null) {
-            player.showDialog(JumpPadMainDialog.showDialog())
+            player.showDialog(JumpPadMainDialog.showDialog(language))
             return@playerExecutor
         }
 
@@ -32,9 +34,9 @@ fun jumpPadCommand() = commandAPICommand("jumppad") {
         val pad = padAtBlock ?: padAbove
 
         if (pad == null) {
-            player.sendMessage(JumpPadMessages.noPadAtBlock(JumpPadListDialog.showDialog()))
+            player.sendMessage(JumpPadMessages.noPadAtBlock(language, JumpPadListDialog.showDialog(language)))
             return@playerExecutor
         }
-        player.showDialog(JumpPadInfoDialog.showDialog(pad))
+        player.showDialog(JumpPadInfoDialog.showDialog(language, pad))
     }
 }

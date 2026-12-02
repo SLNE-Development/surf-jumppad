@@ -1,0 +1,98 @@
+# Texts of surf-jumppad (namespace jumppad), shared by the Paper and Minestom plugins.
+
+# Buttons of the dialogs
+jumppad.button.create-pad-label: '<success>JumpPad erstellen</success>'
+jumppad.button.create-pad-tooltip: '<info>Klicke hier, um ein neues JumpPad zu erstellen.</info>'
+jumppad.button.show-pads-label: '<primary>JumpPad ansehen</primary>'
+jumppad.button.show-pads-tooltip: '<info>Klicke hier, um die Liste aller existierenden JumpPads zu öffnen.</info>'
+jumppad.button.close-label: '<spacer>Schließen</spacer>'
+jumppad.button.close-tooltip: '<info>Klicke hier, um das Menü zu verlassen.</info>'
+jumppad.button.back-label: '<spacer>Zurück</spacer>'
+jumppad.button.plain-back-label: 'Zurück'
+jumppad.button.back-to-main-tooltip: '<info>Klicke hier, um zurück zum Hauptmenü zu gelangen.</info>'
+jumppad.button.cancel-tooltip: '<info>Klicke hier, um den Vorgang abzubrechen.</info>'
+jumppad.button.back-to-creation-tooltip: '<info>Klicke hier, um zurück zur Erstellung zu gelangen.</info>'
+jumppad.button.create-label: '<success>JumpPad erstellen</success>'
+jumppad.button.create-from-list-tooltip: '<info>Klicke hier, um ein JumpPad zu erstellen.</info>'
+jumppad.button.create-confirm-tooltip: '<info>Klicke hier, um das JumpPad zu erstellen.</info>'
+jumppad.button.cancel-creation-label: '<error>Erstellung abbrechen</error>'
+jumppad.button.choose-type-tooltip: '<info>Klicke hier, um ein JumpPad von diesem Typ zu erstellen.</info>'
+jumppad.button.teleport-label: '<primary>Teleportieren</primary>'
+jumppad.button.teleport-tooltip: '<info>Klicke hier, um dich zum JumpPad zu teleportieren.</info>'
+jumppad.button.edit-label: '<primary>Konfigurieren</primary>'
+jumppad.button.edit-tooltip: '<info>Klicke hier, um die Einstellungen des JumpPads zu konfigurieren.</info>'
+jumppad.button.delete-label: '<error>Löschen</error>'
+jumppad.button.delete-tooltip: '<info>Klicke hier, um das JumpPad zu löschen.</info>'
+jumppad.button.view-label: '<info>Ansehen</info>'
+jumppad.button.view-tooltip: '<info>Klicke hier, um dir das JumpPad anzusehen.</info>'
+jumppad.button.save-label: '<success>Änderungen speichern</success>'
+jumppad.button.save-tooltip: '<info>Klicke hier, um die Änderungen zu übernehmen.</info>'
+
+# Input fields of the creation and edit dialogs
+jumppad.input.create-location-label: 'Startposition'
+jumppad.input.create-target-location-label: 'Zielposition'
+jumppad.input.create-strength-label: 'Stärke (Blöcke)'
+jumppad.input.edit-location-label: 'Location (X Y Z)'
+jumppad.input.edit-target-location-label: 'Ziel-Location (X Y Z)'
+jumppad.input.edit-strength-label: 'Stärke'
+jumppad.input.box-label: 'Box (max. 10x10)'
+
+# Names of the jump pad types
+jumppad.type.horizontal-north: 'Norden'
+jumppad.type.horizontal-east: 'Osten'
+jumppad.type.horizontal-south: 'Süden'
+jumppad.type.horizontal-west: 'Westen'
+jumppad.type.vertical: 'Vertikal'
+jumppad.type.static: 'Zielpunkt'
+jumppad.type.player-direction: 'Spielerblick'
+
+# Shared dialog parts
+jumppad.dialog.statistics-entry: '<spacer> - </spacer>{type}<info>: </info><var>{count}</var>'
+jumppad.dialog.target-unset: '<var>Nicht gesetzt</var>'
+
+# Management dialog
+jumppad.main.title: '<primary><smallcaps>JUMPPAD </smallcaps></primary><success><smallcaps>VERWALTUNG</smallcaps></success>'
+jumppad.main.body: "<info>Willkommen in der JumpPad-Verwaltung.</info>\n\n<info>Aktuell existieren insgesamt </info><var>{count}</var><info> JumpPads.</info>\n\n<primary>Statistik nach Typen:</primary>\n{statistics}"
+jumppad.main.body-empty: "<info>Willkommen in der JumpPad-Verwaltung.</info>\n\n<info>Aktuell existieren insgesamt </info><var>{count}</var><info> JumpPads.</info>\n\n<error>Es wurden noch keine JumpPads erstellt.</error>"
+
+# List dialog
+jumppad.list.title: '<primary><smallcaps>JUMPPAD LISTE</smallcaps></primary>'
+jumppad.list.empty: '<error>Es existieren aktuell keine JumpPads.</error>'
+jumppad.list.body: "<info>Aktuell existieren insgesamt </info><var>{count}</var><info> JumpPads.</info>\n\n<primary>Statistik nach Typen:</primary>\n{statistics}\n\n<info>Klicke auf ein JumpPad, um Details zu sehen.</info>"
+
+# Info dialog
+jumppad.info.title: '<var>{position}</var>'
+jumppad.info.unknown-world: '<var>unbekannt</var>'
+jumppad.info.target-unconfigured: '<error>Nicht konfiguriert</error>'
+jumppad.info.body-static: "<info>Informationen zum JumpPad am Standort:</info>\n<var>{position}</var>\n\n<primary>UUID: </primary><var>{uuid}</var>\n<primary>Typ: </primary>{type}\n<primary>Welt: </primary><var>{world}</var>\n<primary>Ziel: </primary><var>{target}</var>\n<primary>Bereich: </primary><var>{area}</var>\n\n"
+jumppad.info.body-boost: "<info>Informationen zum JumpPad am Standort:</info>\n<var>{position}</var>\n\n<primary>UUID: </primary><var>{uuid}</var>\n<primary>Typ: </primary>{type}\n<primary>Welt: </primary><var>{world}</var>\n<primary>Stärke: </primary><var>{distance} Blöcke</var>\n<primary>Bereich: </primary><var>{area}</var>\n\n"
+
+# Type choice dialog
+jumppad.choose-type.title: '<primary><smallcaps>JUMPPAD </smallcaps></primary><info><smallcaps>TYP WÄHLEN</smallcaps></info>'
+jumppad.choose-type.body: "<info>Wähle aus, welchen Typ von JumpPad du erstellen möchtest.</info>\n\n"
+
+# Creation dialog and its results
+jumppad.create.title: '<primary><smallcaps>JUMPPAD </smallcaps></primary><success><smallcaps>ERSTELLEN</smallcaps></success>'
+jumppad.create.body: "<info>Du bist dabei ein neues JumpPad zu erstellen.</info>\n\n<primary>UUID: </primary><var>{uuid}</var>\n\n"
+jumppad.create.success-title: '<primary><smallcaps>JUMPPAD </smallcaps></primary><success><smallcaps>ERSTELLEN ERFOLG</smallcaps></success>'
+jumppad.create.success-body: "<success><bold>Erfolg!</bold></success>\n\n<success>Das JumpPad wurde erfolgreich erstellt!</success>"
+jumppad.create.fail-title: '<primary><smallcaps>JUMPPAD </smallcaps></primary><success><smallcaps>ERSTELLEN </smallcaps></success><error><smallcaps>FEHLER</smallcaps></error>'
+jumppad.create.invalid-input: "<error><bold>Fehler!</bold></error>\n\n<error>Die angegebenen Felder wurden nicht korrekt ausgefüllt.</error>\n\n<error>Bitte versuche es erneut.</error>"
+
+# Delete dialog
+jumppad.delete.title: '<primary><smallcaps>JUMPPAD LISTE </smallcaps></primary><var>{position} </var><error><smallcaps>LÖSCHEN</smallcaps></error>'
+jumppad.delete.body-static: "<error><bold>Achtung!</bold></error>\n\n<error>Du bist dabei ein JumpPad unwiderruflich zu löschen!</error>\n\n<error>Bitte bestätige dein Vorhaben!</error>\n\n<info>Im Folgenden findest du die Informationen zum ausgewählten JumpPad.</info>\n\n<primary>UUID: </primary><var>{uuid}</var>\n\n<primary>Typ: </primary>{type}\n\n<primary>Position: </primary><var>{position}</var>\n\n<primary>Welt: </primary><var>{world}</var>\n\n<primary>Ziel: </primary><var>{target}</var>\n\n<primary>Box: </primary><var>{area}</var>\n\n"
+jumppad.delete.body-boost: "<error><bold>Achtung!</bold></error>\n\n<error>Du bist dabei ein JumpPad unwiderruflich zu löschen!</error>\n\n<error>Bitte bestätige dein Vorhaben!</error>\n\n<info>Im Folgenden findest du die Informationen zum ausgewählten JumpPad.</info>\n\n<primary>UUID: </primary><var>{uuid}</var>\n\n<primary>Typ: </primary>{type}\n\n<primary>Position: </primary><var>{position}</var>\n\n<primary>Welt: </primary><var>{world}</var>\n\n<primary>Stärke: </primary><var>{distance}</var>\n\n<primary>Box: </primary><var>{area}</var>\n\n"
+
+# Edit dialog and its result
+jumppad.edit.title: '<primary><smallcaps>JUMPPAD </smallcaps></primary><success><smallcaps>EDITIEREN </smallcaps></success><var>{position}</var>'
+jumppad.edit.fail-title: '<primary><smallcaps>JUMPPAD LISTE </smallcaps></primary><var>{position} </var><primary><smallcaps>KONFIGURIEREN </smallcaps></primary><error><smallcaps>FEHLER</smallcaps></error>'
+jumppad.edit.body-static: "<info>Du bearbeitest das JumpPad:</info><var> {uuid}</var>\n\n<primary>Typ: </primary>{type}\n<primary>Ziel: </primary><var>{target}</var>\n<primary>Area: </primary><var>{area}</var>\n\n<info>Passe die Werte über die unteren Felder an.</info>"
+jumppad.edit.body-boost: "<info>Du bearbeitest das JumpPad:</info><var> {uuid}</var>\n\n<primary>Typ: </primary>{type}\n<primary>Power: </primary><var>{distance} Blöcke</var>\n<primary>Area: </primary><var>{area}</var>\n\n<info>Passe die Werte über die unteren Felder an.</info>"
+
+# Chat messages
+jumppad.message.here-button: '<var><underlined>HIER</underlined></var>'
+jumppad.message.pad-at-block: "<error-prefix/><error>An dieser Stelle befindet sich ein JumpPad!</error>\n<error-prefix/><error>Klicke </error>{button}<error> um dir das JumpPad anzusehen!</error>"
+jumppad.message.pad-at-block-hover: '<info>Klicke hier, um dir das JumpPad anzusehen.</info>'
+jumppad.message.no-pad-at-block: "<error-prefix/><error>An dieser Stelle befindet sich kein JumpPad!</error>\n<error-prefix/><error>Klicke </error>{button}<error> um dir die Liste existierender JumpPads anzusehen.</error>"
+jumppad.message.no-pad-at-block-hover: '<info>Klicke hier, um dir die Liste existierender JumpPads anzusehen.</info>'

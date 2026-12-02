@@ -1,60 +1,53 @@
 package dev.slne.surf.jumppad.core.client.dialog
 
-import dev.slne.surf.api.core.messages.adventure.buildText
+import dev.slne.surf.jumppad.core.client.i18n.JumpPadI18n
 import net.kyori.adventure.text.Component
 
 /**
- * The labels and tooltips of the buttons the jump pad dialogs offer.
+ * The labels and tooltips of the buttons the jump pad dialogs offer, in one language.
+ *
+ * @param language the language the texts are rendered in
  */
-object JumpPadButtonTexts {
-    val createPadLabel: Component = buildText { success("JumPad erstellen") }
-    val createPadTooltip: Component =
-        buildText { info("Klicke hier, um ein neues JumpPad zu erstellen.") }
+class JumpPadButtonTexts(private val language: String) {
+    private fun text(name: String): Component = JumpPadI18n.translate(language, "button.$name")
 
-    val showPadsLabel: Component = buildText { primary("JumPad ansehen") }
-    val showPadsTooltip: Component =
-        buildText { info("Klicke hier, um die Liste aller existierenden JumpPads zu öffnen.") }
+    val createPadLabel: Component get() = text("create-pad-label")
+    val createPadTooltip: Component get() = text("create-pad-tooltip")
 
-    val closeLabel: Component = buildText { spacer("Schließen") }
-    val closeTooltip: Component = buildText { info("Klicke hier, um das Menü zu verlassen.") }
+    val showPadsLabel: Component get() = text("show-pads-label")
+    val showPadsTooltip: Component get() = text("show-pads-tooltip")
 
-    val backLabel: Component = buildText { spacer("Zurück") }
-    val plainBackLabel: Component = buildText { text("Zurück") }
+    val closeLabel: Component get() = text("close-label")
+    val closeTooltip: Component get() = text("close-tooltip")
 
-    val backToMainTooltip: Component =
-        buildText { info("Klicke hier, um zurück zum Hauptmenü zu gelangen.") }
-    val backToMainMenuTooltip: Component =
-        buildText { info("Klicke hier, um zurück zum hauptmenü zu gelangen.") }
-    val cancelTooltip: Component = buildText { info("Klicke hier, um den Vorgang abzubrechen.") }
-    val backToCreationTooltip: Component =
-        buildText { info("Klicke hier, um zurück zur Erstellung zu gelangen.") }
+    val backLabel: Component get() = text("back-label")
+    val plainBackLabel: Component get() = text("plain-back-label")
 
-    val createLabel: Component = buildText { success("JumpPad erstellen") }
-    val createFromListTooltip: Component =
-        buildText { info("Klicke hier, um ein JumpPad zu erstellen.") }
-    val createConfirmTooltip: Component =
-        buildText { info("Klicke hier, um das JumpPad zu erstellen.") }
+    val backToMainTooltip: Component get() = text("back-to-main-tooltip")
+    val backToMainMenuTooltip: Component get() = text("back-to-main-tooltip")
+    val cancelTooltip: Component get() = text("cancel-tooltip")
+    val backToCreationTooltip: Component get() = text("back-to-creation-tooltip")
 
-    val cancelCreationLabel: Component = buildText { error("Erstellung abbrechen") }
-    val chooseTypeTooltip: Component =
-        buildText { info("Klicke hier, ein JumpPad von diesem Typ zu erstellen.") }
+    val createLabel: Component get() = text("create-label")
+    val createFromListTooltip: Component get() = text("create-from-list-tooltip")
+    val createConfirmTooltip: Component get() = text("create-confirm-tooltip")
 
-    val teleportLabel: Component = buildText { primary("Teleportieren") }
-    val teleportTooltip: Component =
-        buildText { info("Klicke hier, um dich zum JumpPad zu teleportieren.") }
+    val cancelCreationLabel: Component get() = text("cancel-creation-label")
+    val chooseTypeTooltip: Component get() = text("choose-type-tooltip")
 
-    val editLabel: Component = buildText { primary("Konfigurieren") }
-    val editTooltip: Component =
-        buildText { info("Klicke hier, um die Einstellungen des JumpPads zu konfigurieren.") }
+    val teleportLabel: Component get() = text("teleport-label")
+    val teleportTooltip: Component get() = text("teleport-tooltip")
 
-    val deleteLabel: Component = buildText { error("Löschen") }
-    val deleteTooltip: Component = buildText { info("Klicke hier, um das JumpPad zu löschen.") }
-    val deleteConfirmTooltip: Component =
-        buildText { info("Klicke hier, um das jumpPad zu löschen.") }
+    val editLabel: Component get() = text("edit-label")
+    val editTooltip: Component get() = text("edit-tooltip")
 
-    val viewLabel: Component = buildText { info("Ansehen") }
-    val viewTooltip: Component = buildText { info("Klicke hier, um dir das JumpPad anzusehen.") }
+    val deleteLabel: Component get() = text("delete-label")
+    val deleteTooltip: Component get() = text("delete-tooltip")
+    val deleteConfirmTooltip: Component get() = text("delete-tooltip")
 
-    val saveLabel: Component = buildText { success("Änderungen speichern") }
-    val saveTooltip: Component = buildText { info("Klicke hier, um die Änderungen zu übernehmen.") }
+    val viewLabel: Component get() = text("view-label")
+    val viewTooltip: Component get() = text("view-tooltip")
+
+    val saveLabel: Component get() = text("save-label")
+    val saveTooltip: Component get() = text("save-tooltip")
 }
